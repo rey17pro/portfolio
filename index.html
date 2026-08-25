@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reyansh Garg | Robotics & AI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #020509;
+    --panel: rgba(8, 15, 20, 0.78);
+    --cyan: #00ffff;
+    --purple: #8b5cff;
+    --white: #edfaff;
+    --muted: #728690;
+    --border: #1a2c34;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.grid {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+
+    background-image:
+        linear-gradient(rgba(0,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,255,.035) 1px, transparent 1px);
+
+    background-size: 55px 55px;
+
+    animation: gridMove 18s linear infinite;
+}
+
+@keyframes gridMove {
+    to {
+        background-position: 55px 55px;
+    }
+}
+
+.grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 15% 25%, rgba(0,255,255,.10), transparent 25%),
+        radial-gradient(circle at 85% 70%, rgba(139,92,255,.10), transparent 30%);
+}
+
+/* PARTICLES */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -5;
+}
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+
+    background: var(--cyan);
+
+    box-shadow: 0 0 12px var(--cyan);
+
+    animation: floating 7s infinite ease-in-out;
+}
+
+.p1 { left: 8%; top: 20%; }
+.p2 { left: 17%; top: 72%; animation-delay: 2s; }
+.p3 { left: 32%; top: 30%; animation-delay: 1s; }
+.p4 { left: 48%; top: 82%; animation-delay: 3s; }
+.p5 { left: 63%; top: 18%; animation-delay: 4s; }
+.p6 { left: 76%; top: 55%; animation-delay: 2s; }
+.p7 { left: 91%; top: 28%; animation-delay: 5s; }
+.p8 { left: 43%; top: 48%; animation-delay: 3s; }
+.p9 { left: 26%; top: 13%; animation-delay: 1s; }
+.p10 { left: 86%; top: 82%; animation-delay: 4s; }
+
+@keyframes floating {
+    0%,100% {
+        transform: translate(0,0);
+        opacity: .2;
+    }
+
+    50% {
+        transform: translate(35px,-50px);
+        opacity: 1;
+    }
+}
+
+/* CURSOR */
+
+.cursor-glow {
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,255,.08),
+            transparent 70%
+        );
+
+    transform: translate(-50%,-50%);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+
+    width: 100%;
+    height: 75px;
+
+    padding: 0 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(2,5,9,.72);
+
+    backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid rgba(0,255,255,.12);
+
+    z-index: 1000;
+}
+
+.logo {
+    font-family: Orbitron;
+    font-size: 23px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--cyan);
+    text-shadow: 0 0 15px var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    gap: 27px;
+}
+
+.nav-links button {
+    background: none;
+    border: none;
+
+    color: #71848e;
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 12px var(--cyan);
+}
+
+/* PAGE SYSTEM */
+
+.page {
+    display: none;
+
+    min-height: 100vh;
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 150px 30px 100px;
+
+    animation: pageIn .55s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 70px;
+}
+
+.status {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 14px;
+
+    border: 1px solid rgba(0,255,255,.25);
+
+    background: rgba(0,255,255,.03);
+
+    color: #7c909b;
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    background: var(--cyan);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px var(--cyan);
+
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .2;
+        transform: scale(.5);
+    }
+}
+
+.eyebrow {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: Orbitron;
+
+    font-size: clamp(55px,8vw,100px);
+
+    line-height: .92;
+
+    letter-spacing: -5px;
+}
+
+.hero h1 span,
+.page-title span {
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--purple),
+            var(--cyan)
+        );
+
+    background-size: 200%;
+
+    color: transparent;
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    animation: gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove {
+    to {
+        background-position: 200%;
+    }
+}
+
+.hero-description {
+    max-width: 610px;
+
+    margin-top: 30px;
+
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 35px;
+}
+
+.btn {
+    padding: 13px 20px;
+
+    border: 1px solid #263943;
+
+    color: white;
+
+    background: transparent;
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    border-color: var(--cyan);
+
+    color: var(--cyan);
+
+    box-shadow:
+        0 0 25px rgba(0,255,255,.12);
+
+    transform: translateY(-3px);
+}
+
+.btn.primary {
+    background: var(--cyan);
+
+    color: #020509;
+
+    border-color: var(--cyan);
+}
+
+/* HUD */
+
+.hud {
+    width: 360px;
+    height: 360px;
+
+    position: relative;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0,255,255,.25);
+}
+
+.ring1 {
+    width: 340px;
+    height: 340px;
+
+    animation: rotate 15s linear infinite;
+}
+
+.ring2 {
+    width: 280px;
+    height: 280px;
+
+    border-style: dashed;
+
+    animation: reverseRotate 10s linear infinite;
+}
+
+.ring3 {
+    width: 215px;
+    height: 215px;
+
+    animation: rotate 7s linear infinite;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes reverseRotate {
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+.core {
+    width: 145px;
+    height: 145px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 75px;
+
+    color: var(--cyan);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,255,255,.17),
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 70px rgba(0,255,255,.20),
+        inset 0 0 50px rgba(0,255,255,.10);
+
+    text-shadow:
+        0 0 25px var(--cyan);
+
+    animation: breathe 3s infinite;
+}
+
+@keyframes breathe {
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.hud-label {
+    position: absolute;
+
+    font-family: Orbitron;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    color: #637984;
+}
+
+.hud-label.top {
+    top: 25px;
+}
+
+.hud-label.bottom {
+    bottom: 25px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    margin-top: 60px;
+
+    max-width: 800px;
+
+    border: 1px solid #1c343d;
+
+    background: #05090c;
+
+    box-shadow:
+        0 0 50px rgba(0,255,255,.04);
+}
+
+.terminal-bar {
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding-left: 15px;
+
+    border-bottom: 1px solid #17282f;
+}
+
+.terminal-bar span {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #40535d;
+}
+
+.terminal-content {
+    padding: 25px;
+
+    font-family: monospace;
+
+    font-size: 13px;
+
+    line-height: 2;
+}
+
+.terminal-content b {
+    color: var(--cyan);
+}
+
+.green {
+    color: #7dffb2;
+}
+
+.cyan {
+    color: var(--cyan);
+}
+
+.cursor {
+    color: var(--cyan);
+
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* TITLES */
+
+.page-title {
+    font-family: Orbitron;
+
+    font-size: clamp(50px,8vw,90px);
+
+    line-height: .95;
+
+    letter-spacing: -4px;
+
+    margin-bottom: 70px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns: 1.2fr .8fr;
+
+    gap: 70px;
+}
+
+.about-grid h2 {
+    font-family: Orbitron;
+
+    font-size: 38px;
+
+    line-height: 1.1;
+
+    margin-bottom: 30px;
+}
+
+.about-grid p {
+    color: var(--muted);
+
+    line-height: 1.8;
+
+    margin-bottom: 18px;
+}
+
+.info-card {
+    border: 1px solid #1c2c34;
+
+    background: rgba(9,15,20,.7);
+}
+
+.info {
+    padding: 23px;
+
+    border-bottom: 1px solid #1c2c34;
+}
+
+.info:last-child {
+    border-bottom: none;
+}
+
+.info small {
+    display: block;
+
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 7px;
+}
+
+.info strong {
+    font-family: Orbitron;
+
+    font-size: 12px;
+}
+
+/* SKILLS */
+
+.skills-title {
+    margin-top: 100px;
+
+    font-family: Orbitron;
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+}
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    border-top: 1px solid #1c2b32;
+}
+
+.skill {
+    padding: 30px 20px;
+
+    border-bottom: 1px solid #1c2b32;
+}
+
+.skill h3 {
+    font-family: Orbitron;
+
+    font-size: 15px;
+
+    margin-bottom: 10px;
+
+    color: var(--cyan);
+}
+
+.skill p {
+    color: #748791;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.quote {
+    margin-top: 100px;
+
+    padding: 55px;
+
+    text-align: center;
+
+    border: 1px solid #1c2c34;
+
+    font-family: Orbitron;
+
+    font-size: clamp(22px,4vw,40px);
+
+    line-height: 1.3;
+}
+
+/* PROJECTS */
+
+.project-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+}
+
+.project-card {
+    min-height: 320px;
+
+    padding: 32px;
+
+    border: 1px solid #1b2b33;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13,23,29,.8),
+            rgba(3,7,10,.8)
+        );
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: .4s;
+}
+
+.project-card:hover {
+    border-color: rgba(0,255,255,.5);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.5),
+        0 0 30px rgba(0,255,255,.06);
+}
+
+.project-number {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.project-card h2 {
+    font-family: Orbitron;
+
+    font-size: 42px;
+
+    margin-top: 28px;
+}
+
+.project-card h3 {
+    font-family: Orbitron;
+
+    color: var(--cyan);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+}
+
+.project-card p {
+    color: #748792;
+
+    font-size: 13px;
+
+    margin-top: 15px;
+
+    line-height: 1.7;
+}
+
+.tags {
+    margin-top: 20px;
+}
+
+.tag {
+    display: inline-block;
+
+    border: 1px solid #263943;
+
+    padding: 5px 8px;
+
+    margin: 3px;
+
+    color: #758a95;
+
+    font-family: Orbitron;
+
+    font-size: 8px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-highlight {
+    display: grid;
+
+    grid-template-columns: repeat(3,1fr);
+
+    gap: 15px;
+
+    margin-bottom: 70px;
+}
+
+.achievement-box {
+    padding: 25px;
+
+    border: 1px solid #1c343d;
+
+    background: rgba(5,12,16,.7);
+
+    transition: .3s;
+}
+
+.achievement-box:hover {
+    border-color: var(--cyan);
+
+    transform: translateY(-5px);
+}
+
+.achievement-box small {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+.achievement-box strong {
+    display: block;
+
+    font-family: Orbitron;
+
+    font-size: 25px;
+
+    margin-top: 15px;
+}
+
+.achievement-box p {
+    color: #71858f;
+
+    font-size: 12px;
+
+    margin-top: 8px;
+}
+
+.timeline {
+    border-left: 1px solid #1c343d;
+
+    padding-left: 40px;
+}
+
+.timeline-item {
+    position: relative;
+
+    padding-bottom: 65px;
+}
+
+.timeline-dot {
+    position: absolute;
+
+    left: -46px;
+
+    top: 3px;
+
+    width: 11px;
+    height: 11px;
+
+    background: var(--cyan);
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 20px var(--cyan);
+}
+
+.timeline-item small {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+}
+
+.timeline-item h2 {
+    font-family: Orbitron;
+
+    font-size: 25px;
+
+    margin: 12px 0;
+}
+
+.timeline-item p {
+    color: #758892;
+
+    max-width: 650px;
+
+    line-height: 1.7;
+}
+
+.first-place {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
+    margin-top: 10px;
+}
+
+/* CONTACT */
+
+.contact-description {
+    color: #778a95;
+
+    max-width: 600px;
+
+    margin-bottom: 40px;
+
+    line-height: 1.8;
+}
+
+.contact-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+}
+
+.contact-card {
+    padding: 40px;
+
+    border: 1px solid #1c2c34;
+
+    color: white;
+
+    text-decoration: none;
+
+    transition: .4s;
+
+    cursor: pointer;
+}
+
+.contact-card:hover {
+    transform: translateY(-7px);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 40px rgba(0,255,255,.08);
+}
+
+.contact-card small {
+    color: var(--cyan);
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+}
+
+.contact-card h2 {
+    font-family: Orbitron;
+
+    margin: 25px 0 10px;
+}
+
+.contact-card p {
+    color: #71858f;
+
+    font-family: Orbitron;
+
+    font-size: 9px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #14242b;
+
+    padding: 25px 7%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #52646e;
+
+    font-family: Orbitron;
+
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links button {
+        font-size: 7px;
+    }
+
+    .hero {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding-top: 130px;
+    }
+
+    .hud {
+        width: 100%;
+
+        transform: scale(.78);
+    }
+
+    .about-grid,
+    .project-grid,
+    .skills-grid,
+    .contact-grid,
+    .achievement-highlight {
+        grid-template-columns: 1fr;
+    }
+
+    .page-title {
+        letter-spacing: -3px;
+    }
+
+    footer {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="grid"></div>
+
+<div class="cursor-glow"></div>
+
+
+<div class="particles">
+
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+    <div class="particle p7"></div>
+    <div class="particle p8"></div>
+    <div class="particle p9"></div>
+    <div class="particle p10"></div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo" onclick="showPage('home')">
+
+    REYANSH<span>.</span>
+
+</div>
+
+
+<div class="nav-links">
+
+<button onclick="showPage('home')" class="active">
+HOME
+</button>
+
+<button onclick="showPage('about')">
+ABOUT
+</button>
+
+<button onclick="showPage('projects')">
+PROJECTS
+</button>
+
+<button onclick="showPage('achievements')">
+ACHIEVEMENTS
+</button>
+
+<button onclick="showPage('contact')">
+CONTACT
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- HOME -->
+
+<div id="home" class="page active">
+
+<div class="hero">
+
+<div>
+
+<div class="status">
+
+<span class="status-dot"></span>
+
+1ST PLACE • ROBO SOCCER JUNIOR
+
+</div>
+
+
+<div class="eyebrow">
+
+ROBOTICS // AI // ENGINEERING
+
+</div>
+
+
+<h1>
+
+REYANSH<br>
+
+<span>GARG</span>
+
+</h1>
+
+
+<p class="hero-description">
+
+Student, robotics enthusiast and technology builder
+exploring artificial intelligence, electronics,
+embedded systems and competitive robotics.
+
+</p>
+
+
+<div class="buttons">
+
+<button
+class="btn primary"
+onclick="showPage('projects')">
+
+EXPLORE PROJECTS →
+
+</button>
+
+
+<button
+class="btn"
+onclick="showPage('achievements')">
+
+VIEW ACHIEVEMENTS
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="hud">
+
+<div class="ring ring1"></div>
+
+<div class="ring ring2"></div>
+
+<div class="ring ring3"></div>
+
+<div class="core">
+◈
+</div>
+
+<div class="hud-label top">
+RG-01
+</div>
+
+<div class="hud-label bottom">
+ROBOTICS CORE
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TERMINAL -->
+
+<div class="terminal">
+
+<div class="terminal-bar">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+
+<div class="terminal-content">
+
+<p>
+<b>reyan@robotics:~$</b> whoami
+</p>
+
+<p class="green">
+robotics enthusiast
+</p>
+
+<p>
+<b>reyan@robotics:~$</b> skills
+</p>
+
+<p class="green">
+robotics / AI / electronics / programming
+</p>
+
+<p>
+<b>reyan@robotics:~$</b> achievement
+</p>
+
+<p class="cyan">
+ROBO SOCCER JUNIOR — 1ST PLACE
+</p>
+
+<p>
+<b>reyan@robotics:~$</b> status
+</p>
+
+<p class="cyan">
+building something...
+</p>
+
+<span class="cursor">█</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div id="about" class="page">
+
+<div class="eyebrow">
+01 // PROFILE
+</div>
+
+<h1 class="page-title">
+ABOUT <span>ME</span>
+</h1>
+
+
+<div class="about-grid">
+
+<div>
+
+<h2>
+
+A CURIOUS<br>
+TECHNOLOGY<br>
+BUILDER.
+
+</h2>
+
+
+<p>
+
+I am a student and technology enthusiast passionate
+about <strong>robotics, artificial intelligence,
+electronics and engineering.</strong>
+
+</p>
+
+
+<p>
+
+I enjoy taking an idea, understanding the engineering
+behind it and turning it into a working prototype.
+
+</p>
+
+
+<p>
+
+My projects involve platforms and technologies such as
+Raspberry Pi, Arduino, ESP32, motors, sensors,
+cameras and AI models.
+
+</p>
+
+
+<p>
+
+I also enjoy competitive robotics, where mechanical
+design, electronics, programming and strategy all
+come together.
+
+</p>
+
+</div>
+
+
+<div class="info-card">
+
+<div class="info">
+
+<small>FOCUS</small>
+
+<strong>ROBOTICS</strong>
+
+</div>
+
+
+<div class="info">
+
+<small>INTEREST</small>
+
+<strong>ARTIFICIAL INTELLIGENCE</strong>
+
+</div>
+
+
+<div class="info">
+
+<small>HARDWARE</small>
+
+<strong>RASPBERRY PI / ARDUINO / ESP32</strong>
+
+</div>
+
+
+<div class="info">
+
+<small>ENGINEERING</small>
+
+<strong>MOTORS / SENSORS / EMBEDDED SYSTEMS</strong>
+
+</div>
+
+
+<div class="info">
+
+<small>APPROACH</small>
+
+<strong>BUILD → TEST → IMPROVE</strong>
+
+</div>
+
+</div>
+
+</div>
+
+
+<h2 class="skills-title">
+TECHNOLOGY STACK
+</h2>
+
+
+<div class="skills-grid">
+
+<div class="skill">
+
+<h3>ROBOTICS</h3>
+
+<p>
+Robot design, motor control, drivetrain systems,
+competition robots and mechanical prototyping.
+</p>
+
+</div>
+
+
+<div class="skill">
+
+<h3>ARTIFICIAL INTELLIGENCE</h3>
+
+<p>
+Local AI models, speech recognition, computer vision,
+LLMs and AI-powered systems.
+</p>
+
+</div>
+
+
+<div class="skill">
+
+<h3>PROGRAMMING</h3>
+
+<p>
+Python, Arduino programming, embedded programming
+and automation.
+</p>
+
+</div>
+
+
+<div class="skill">
+
+<h3>ELECTRONICS</h3>
+
+<p>
+Microcontrollers, motor drivers, sensors,
+power systems and electronic prototyping.
+</p>
+
+</div>
+
+
+<div class="skill">
+
+<h3>EMBEDDED COMPUTING</h3>
+
+<p>
+Raspberry Pi, ESP32, cameras and hardware-software
+integration.
+</p>
+
+</div>
+
+
+<div class="skill">
+
+<h3>PROBLEM SOLVING</h3>
+
+<p>
+Designing, testing, debugging and improving systems
+through practical experimentation.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="quote">
+
+BUILD.<br>
+TEST.<br>
+
+<span style="color:#00ffff">
+IMPROVE.
+</span>
+
+</div>
+
+</div>
+
+
+<!-- PROJECTS -->
+
+<div id="projects" class="page">
+
+<div class="eyebrow">
+02 // PROJECT DATABASE
+</div>
+
+<h1 class="page-title">
+MY <span>PROJECTS</span>
+</h1>
+
+
+<div class="project-grid">
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_01
+</div>
+
+<h2>RIO</h2>
+
+<h3>AI TEACHER</h3>
+
+<p>
+An AI teacher concept combining speech recognition,
+local language models and text-to-speech to create
+an interactive learning assistant.
+</p>
+
+<div class="tags">
+
+<span class="tag">AI</span>
+<span class="tag">PYTHON</span>
+<span class="tag">WHISPER</span>
+<span class="tag">RASPBERRY PI</span>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_02
+</div>
+
+<h2>ROBO</h2>
+
+<h3>SOCCER</h3>
+
+<p>
+Competitive robotics project involving high-torque
+motors, motor control, LiPo power, mechanical design,
+drivetrain performance and match strategy.
+</p>
+
+<div class="tags">
+
+<span class="tag">ROBOTICS</span>
+<span class="tag">BTS7960</span>
+<span class="tag">MOTORS</span>
+<span class="tag">LIPO</span>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_03
+</div>
+
+<h2>RC</h2>
+
+<h3>ROBOTICS</h3>
+
+<p>
+RC cars and robotic systems involving Arduino,
+ESP32, Bluetooth, cameras, motor drivers and
+wireless control.
+</p>
+
+<div class="tags">
+
+<span class="tag">ARDUINO</span>
+<span class="tag">ESP32</span>
+<span class="tag">BLUETOOTH</span>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_04
+</div>
+
+<h2>LOCAL</h2>
+
+<h3>AI SYSTEMS</h3>
+
+<p>
+Experiments with local AI models, speech recognition,
+computer vision and embedded computing.
+</p>
+
+<div class="tags">
+
+<span class="tag">LLM</span>
+<span class="tag">VISION</span>
+<span class="tag">PYTHON</span>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_05
+</div>
+
+<h2>SMART</h2>
+
+<h3>SYSTEMS</h3>
+
+<p>
+Experiments involving sensors, microcontrollers,
+automation and hardware-software integration.
+</p>
+
+<div class="tags">
+
+<span class="tag">IOT</span>
+<span class="tag">SENSORS</span>
+<span class="tag">ESP32</span>
+
+</div>
+
+</div>
+
+
+<div class="project-card">
+
+<div class="project-number">
+PROJECT_06
+</div>
+
+<h2>MORE</h2>
+
+<h3>COMING SOON</h3>
+
+<p>
+New robotics and AI projects are continuously being
+designed, tested and developed.
+</p>
+
+<div class="tags">
+
+<span class="tag">BUILD</span>
+<span class="tag">TEST</span>
+<span class="tag">IMPROVE</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ACHIEVEMENTS -->
+
+<div id="achievements" class="page">
+
+<div class="eyebrow">
+03 // COMPETITION RECORD
+</div>
+
+<h1 class="page-title">
+ACHIEVE<span>MENTS</span>
+</h1>
+
+
+<div class="achievement-highlight">
+
+
+<div class="achievement-box">
+
+<small>
+ROBOTRONIC 26
+</small>
+
+<strong>
+1ST
+</strong>
+
+<p>
+Robo Soccer Junior
+</p>
+
+</div>
+
+
+<div class="achievement-box">
+
+<small>
+GAMECHANGERS 2026
+</small>
+
+<strong>
+1ST
+</strong>
+
+<p>
+BBPS
+</p>
+
+</div>
+
+
+<div class="achievement-box">
+
+<small>
+NATIONAL CHANGEMAKER
+</small>
+
+<strong>
+1ST
+</strong>
+
+<p>
+National Changemaker Award
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeline">
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<small>
+2026
+</small>
+
+<h2>
+ROBOTRONIC 26 —
+TECH SYNDICATE
+</h2>
+
+<div class="first-place">
+★ 1ST PLACE — ROBO SOCCER JUNIOR
+</div>
+
+<p>
+Secured first place in Robo Soccer Junior at
+Robotronic 26 — Tech Syndicate, competing in
+competitive robotics through robot design,
+driving, strategy and match performance.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<small>
+2026
+</small>
+
+<h2>
+GAMECHANGERS 2026 —
+BBPS
+</h2>
+
+<div class="first-place">
+★ 1ST PLACE
+</div>
+
+<p>
+Secured first place at BBPS in GameChangers 2026,
+demonstrating innovation, problem solving and
+technology skills.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<small>
+2026
+</small>
+
+<h2>
+NATIONAL CHANGEMAKER AWARD
+</h2>
+
+<div class="first-place">
+★ 1ST POSITION
+</div>
+
+<p>
+Achieved first position in the National Changemaker
+Award for innovation and impact-driven problem solving.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<small>
+2026
+</small>
+
+<h2>
+HACKATHON 2.0 —
+BBPS
+</h2>
+
+<p>
+Participated in Hackathon 2.0 at BBPS, developing
+and presenting a technology-focused solution as
+part of a competitive innovation challenge.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="quote">
+
+COMPETE.<br>
+CREATE.<br>
+
+<span style="color:#00ffff">
+CHANGE.
+</span>
+
+</div>
+
+</div>
+
+
+<!-- CONTACT -->
+
+<div id="contact" class="page">
+
+<div class="eyebrow">
+04 // CONNECTION
+</div>
+
+<h1 class="page-title">
+LET'S <span>BUILD.</span>
+</h1>
+
+
+<p class="contact-description">
+
+Interested in robotics, artificial intelligence,
+electronics or technology projects?
+
+You can find my work on GitHub or get in touch
+through email.
+
+</p>
+
+
+<div class="contact-grid">
+
+
+<!-- GITHUB -->
+
+<a
+class="contact-card"
+href="https://github.com/rey17pro/"
+target="_blank"
+rel="noopener noreferrer">
+
+<small>
+01 // CODE
+</small>
+
+<h2>
+GITHUB
+</h2>
+
+<p>
+github.com/rey17pro →
+</p>
+
+</a>
+
+
+<!-- EMAIL -->
+
+<a
+class="contact-card"
+href="https://mail.google.com/mail/?view=cm&fs=1&to=gargreyansh3@gmail.com"
+target="_blank"
+rel="noopener noreferrer">
+
+<small>
+02 // MESSAGE
+</small>
+
+<h2>
+EMAIL
+</h2>
+
+<p>
+OPEN GMAIL →
+</p>
+
+</a>
+
+
+</div>
+
+
+<div class="terminal">
+
+<div class="terminal-bar">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+
+<div class="terminal-content">
+
+<p>
+<b>reyan@robotics:~$</b> connect
+</p>
+
+<p class="green">
+GitHub: github.com/rey17pro/
+</p>
+
+<p class="green">
+Email: gargreyansh3@gmail.com
+</p>
+
+<p class="cyan">
+connection_ready...
+</p>
+
+<span class="cursor">
+█
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<span>
+© 2026 REYANSH GARG
+</span>
+
+<span>
+BUILD • TEST • IMPROVE
+</span>
+
+</footer>
+
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(page) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(p => {
+            p.classList.remove("active");
+        });
+
+
+    const selected =
+        document.getElementById(page);
+
+
+    if (selected) {
+        selected.classList.add("active");
+    }
+
+
+    document
+        .querySelectorAll(".nav-links button")
+        .forEach(button => {
+            button.classList.remove("active");
+        });
+
+
+    const pages = [
+        "home",
+        "about",
+        "projects",
+        "achievements",
+        "contact"
+    ];
+
+
+    const index =
+        pages.indexOf(page);
+
+
+    const buttons =
+        document.querySelectorAll(
+            ".nav-links button"
+        );
+
+
+    if (buttons[index]) {
+        buttons[index].classList.add("active");
+    }
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+
+    history.pushState(
+        {},
+        "",
+        "#" + page
+    );
+}
+
+
+/* LOAD HASH */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const page =
+            location.hash.replace("#","");
+
+
+        const validPages = [
+            "home",
+            "about",
+            "projects",
+            "achievements",
+            "contact"
+        ];
+
+
+        if (validPages.includes(page)) {
+            showPage(page);
+        }
+
+    }
+);
+
+
+/* BACK / FORWARD */
+
+window.addEventListener(
+    "popstate",
+    () => {
+
+        const page =
+            location.hash.replace("#","") ||
+            "home";
+
+        showPage(page);
+
+    }
+);
+
+
+/* CURSOR GLOW */
+
+const glow =
+    document.querySelector(".cursor-glow");
+
+
+document.addEventListener(
+    "mousemove",
+    event => {
+
+        glow.style.left =
+            event.clientX + "px";
+
+        glow.style.top =
+            event.clientY + "px";
+
+    }
+);
+
+
+/* 3D PROJECT CARDS */
+
+document
+    .querySelectorAll(".project-card")
+    .forEach(card => {
+
+        card.addEventListener(
+            "mousemove",
+            event => {
+
+                const rect =
+                    card.getBoundingClientRect();
+
+
+                const x =
+                    event.clientX - rect.left;
+
+                const y =
+                    event.clientY - rect.top;
+
+
+                const rotateX =
+                    ((y / rect.height) - .5) * -6;
+
+                const rotateY =
+                    ((x / rect.width) - .5) * 6;
+
+
+                card.style.transform =
+                    `perspective(800px)
+                     rotateX(${rotateX}deg)
+                     rotateY(${rotateY}deg)
+                     translateY(-6px)`;
+
+            }
+        );
+
+
+        card.addEventListener(
+            "mouseleave",
+            () => {
+
+                card.style.transform =
+                    "perspective(800px)";
+
+            }
+        );
+
+    });
+
+
+/* RANDOM PARTICLES */
+
+document
+    .querySelectorAll(".particle")
+    .forEach(particle => {
+
+        particle.style.animationDuration =
+            (6 + Math.random() * 7) + "s";
+
+    });
+
+</script>
+
+</body>
+</html>
